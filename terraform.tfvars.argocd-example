@@ -1,0 +1,16 @@
+# Cluster configuration
+cluster_name     = "Homecluster"
+controlplane_ip  = "192.168.122.141"
+worker_ips       = ["192.168.122.249"]
+
+# ArgoCD configuration
+install_argocd = true
+
+# IMPORTANT: Set your Git repository for app-of-apps pattern
+# Leave empty to install ArgoCD without app-of-apps
+# app_of_apps_repo_url       = "https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+# app_of_apps_target_revision = "main"
+# app_of_apps_path           = "apps"
+
+# Optional: Set custom admin password
+# argocd_admin_password = "your-secure-password"

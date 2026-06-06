@@ -1,0 +1,48 @@
+# ==============================================================================
+# Talos Cluster Configuration
+# ==============================================================================
+# Copy this file to terraform.tfvars and fill in your actual values
+
+# Cluster identification
+cluster_name     = "my-cluster"
+
+# Node IP addresses (get these from your VMs)
+controlplane_ip  = "192.168.122.100"
+worker_ips       = ["192.168.122.101", "192.168.122.102"]
+
+# Optional: override cluster endpoint (defaults to controlplane IP)
+# cluster_endpoint = "https://192.168.122.100:6443"
+
+# Optional: custom patch files for node configuration
+# controlplane_patch_file = "../patch-cp.yaml"
+# worker_patch_file       = "../patch-worker.yaml"
+
+# ==============================================================================
+# ArgoCD Configuration (Optional)
+# ==============================================================================
+
+# Set to true to install ArgoCD on the cluster
+install_argocd = false
+
+# Optional: Custom ArgoCD namespace (default: argocd)
+# argocd_namespace = "argocd"
+
+# Optional: Set custom ArgoCD admin password
+# WARNING: Store this securely! Consider using SOPS or external secrets manager
+# Leave empty to use auto-generated password (retrieve with kubectl)
+# argocd_admin_password = "your-secure-password-here"
+
+# ==============================================================================
+# App-of-Apps Pattern (Optional)
+# ==============================================================================
+# Configure GitOps repository for app-of-apps pattern
+# Leave app_of_apps_repo_url empty to install ArgoCD without app-of-apps
+
+# Git repository URL containing your application definitions
+# app_of_apps_repo_url = "https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+
+# Branch, tag, or commit to track
+# app_of_apps_target_revision = "main"
+
+# Path within the repository where app definitions are located
+# app_of_apps_path = "apps"
